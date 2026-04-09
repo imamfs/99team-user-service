@@ -18,7 +18,7 @@ func NewUserHandler(userService service.UserService) *userHandler {
 
 func (h *userHandler) Create(ctx *gin.Context) {
 	// Get the 'name' query parameter from the request
-	name := ctx.Query("name")
+	name := strings.TrimSpace(ctx.Query("name"))
 
 	// Call the Create method of the user service with the provided name
 	service, httpStatus := h.userService.Create(ctx, name)
@@ -64,7 +64,7 @@ func (h *userHandler) GetAll(ctx *gin.Context) {
 	// Get the 'page_num' and 'page_size' query parameters from the request for pagination
 	page := ctx.Query("page_num")
 	pageSize := ctx.Query("page_size")
-	
+
 	// Call the GetAll method of the user service with the provided pagination parameters
 	service, httpStatus := h.userService.GetAll(ctx, page, pageSize)
 
